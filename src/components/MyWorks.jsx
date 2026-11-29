@@ -171,7 +171,7 @@ const MyWorks = ({ setLightboxVideo }) => {
          
           
           <h2 className=" text-4xl md:text-6xl font-black mb-6 text-white">
-            The Frame
+            The Frames
           </h2>
         
         </Motion.div>

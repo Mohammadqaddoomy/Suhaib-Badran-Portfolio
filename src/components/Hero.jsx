@@ -70,8 +70,7 @@ const Hero = () => {
                   className="relative px-6 sm:px-8 py-3 sm:py-4 border-2  font-semibold text-base sm:text-lg rounded-full transition-all duration-300 text-white hover:brightness-90"
                   
                 >
-                  View My Work
-                </button>
+The Frames                </button>
               </div>
 
               

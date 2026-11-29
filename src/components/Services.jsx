@@ -60,7 +60,7 @@ const Services = () => {
           
           
           <h2 className="text-4xl md:text-6xl font-black mb-6 tracking-tight text-white">
-            Services
+            Behind the vision
           </h2>
           
          

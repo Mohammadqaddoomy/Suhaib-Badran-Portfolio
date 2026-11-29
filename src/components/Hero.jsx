@@ -40,14 +40,13 @@ const Hero = () => {
                 
                 
               </h1>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-[0.9] tracking-tight mb-4 md:mb-6 text-white">Visual Artist</h2>
+              <h2 className="text-4xl sm:text-3xl md:text-4xl lg:text-5xl font-black leading-[0.9] tracking-tight mb-4 md:mb-6 text-white">A Creative Artist</h2>
             </div>
             
             <p
               className="text-lg md:text-xl lg:text-2xl leading-relaxed max-w-xl font-light mx-auto lg:mx-0 text-white"
             >
-              I don't chase trends.<br></br>
-              <span className=" text-white"> I craft visuals that feel  </span>timeless.
+              Every Frame , A Story.<br></br>
             </p>
             
             <div
@@ -68,8 +67,8 @@ const Hero = () => {
                 </div>
                 <button
                   onClick={scrollToWork}
-                  className="relative px-6 sm:px-8 py-3 sm:py-4 border-2 border-black font-semibold text-base sm:text-lg rounded-full transition-all duration-300 text-black hover:brightness-90"
-                  style={{ backgroundColor: '#9370db' }}
+                  className="relative px-6 sm:px-8 py-3 sm:py-4 border-2  font-semibold text-base sm:text-lg rounded-full transition-all duration-300 text-white hover:brightness-90"
+                  
                 >
                   View My Work
                 </button>
@@ -106,7 +105,7 @@ const Hero = () => {
                   {/* Image with modern border */}
                   <div className="absolute inset-0 rounded-[40px] overflow-hidden shadow-2xl border-2 border-white/20">
                     <img
-                      src="/assets/profile1.jpg"
+                      src="/assets/Sb.jpeg"
                       alt="Profile"
                       className="w-full h-full object-cover"
                     />

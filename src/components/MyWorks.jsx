@@ -171,7 +171,7 @@ const MyWorks = ({ setLightboxVideo }) => {
          
           
           <h2 className=" text-4xl md:text-6xl font-black mb-6 text-white">
-            My Work
+            The Frame
           </h2>
         
         </Motion.div>
@@ -243,38 +243,7 @@ const MyWorks = ({ setLightboxVideo }) => {
             </>
           )}
         </div>
-
-        {/* CTA */}
-        <Motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mt-20"
-        >
-          <div className="relative group inline-block">
-            {/* Animated Rainbow Border on hover */}
-            <div className="absolute -inset-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-full overflow-hidden">
-              <div 
-                className="absolute inset-0 bg-gradient-to-r from-orange-400 via-pink-500 via-purple-500 via-blue-500 to-orange-400 animate-rainbow-slow"
-              />
-            </div>
-            {/* Glow Effect - reduced */}
-            <div className="absolute -inset-[3px] opacity-0 group-hover:opacity-40 transition-opacity duration-500 pointer-events-none blur-sm rounded-full overflow-hidden">
-              <div 
-                className="absolute inset-0 bg-gradient-to-r from-orange-400 via-pink-500 via-purple-500 via-blue-500 to-orange-400 animate-rainbow-slow"
-              />
-            </div>
-            <Motion.button
-              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.95 }}
-              className="relative px-8 py-4 text-black font-semibold rounded-full hover:brightness-90 transition-all cursor-pointer"
-              style={{ backgroundColor: '#9370db' }}
-            >
-              Let's Work Together
-            </Motion.button>
-          </div>
-        </Motion.div>
+      
       </div>
 
       {/* Videos Modal - Using Portal to fix positioning on mobile */}

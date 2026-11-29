@@ -36,9 +36,7 @@ const Contact = () => {
           </Motion.div>
           
           <h2 className="text-5xl md:text-7xl font-black mb-6 tracking-tight text-white">
-            Let's Create
-            <br />
-            <span className="text-white">Something Amazing</span>
+            <span className="text-white">Beyond The Frame.</span>
           </h2>
           
           <p className="text-xl max-w-2xl mx-auto font-light text-gray-300">
@@ -48,43 +46,7 @@ const Contact = () => {
         {/* Contact Cards */}
         <div className="flex flex-wrap justify-center gap-4 sm:gap-6 mb-16 px-4">
           {/* Phone Card */}
-          <div className="relative group w-full sm:w-auto">
-            {/* Animated Rainbow Border on hover */}
-            <div className="absolute -inset-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-2xl overflow-hidden">
-              <div 
-                className="absolute inset-0 "
-              />
-            </div>
-            {/* Glow Effect - reduced */}
-            <div className="absolute -inset-[3px] opacity-0 group-hover:opacity-40 transition-opacity duration-500 pointer-events-none blur-sm rounded-2xl overflow-hidden">
-              <div 
-                className="absolute inset-0 "
-              />
-            </div>
-            <Motion.a
-              href="https://wa.me/962786282052"
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              whileHover={{ y: -8, scale: 1.02 }}
-              className="relative flex items-center gap-3 sm:gap-4 px-4 sm:px-8 py-4 sm:py-6 rounded-2xl transition-all duration-300 hover:shadow-2xl border-2 bg-white/5 hover:bg-white/10 border-white/20 hover:border-transparent"
-            >
-              <div className="p-3 sm:p-4 rounded-xl transition-colors duration-300 flex-shrink-0 bg-white/10 group-hover:bg-white/20">
-                <MessageCircle size={20} className="sm:w-6 sm:h-6 text-white" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-xs sm:text-sm uppercase tracking-wider font-semibold mb-1 text-gray-400">
-                </p>
-                <p className="text-sm sm:text-lg font-semibold text-white">
-Whatsapp
-                </p>
-              </div>
-            </Motion.a>
-          </div>
-
+          
           {/* Email Card */}
           <div className="relative group w-full sm:w-auto">
             {/* Animated Rainbow Border on hover */}
@@ -186,7 +148,7 @@ Whatsapp
             transition={{ delay: 0.8 }}
             className="space-y-4"
           >
-            <p className={`text-l ${
+            <p className={`text-xs ${
               isDark ? 'text-gray-400' : 'text-gray-600'
             }`}>
                Best regards

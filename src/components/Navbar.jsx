@@ -26,9 +26,9 @@ const Navbar = () => {
 
   const navItems = [
     { id: 'home', label: 'Home' },
-    { id: 'services', label: 'Services' },
-    { id: 'my-work', label: 'My-works' },
-    { id: 'contact', label: 'lets-talk' }
+    { id: 'services', label: 'The Vision' },
+    { id: 'my-work', label: 'Frames' },
+    { id: 'contact', label: 'Inquiries' }
   ];
 
   return (

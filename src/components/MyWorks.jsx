@@ -14,6 +14,7 @@ const MyWorks = ({ setLightboxVideo }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
 
   const scrollRef = useRef(null);
+  const modalRef = useRef(null);
 
   const touchStartRef = useRef({
     x: 0,
@@ -35,12 +36,35 @@ const MyWorks = ({ setLightboxVideo }) => {
     };
   }, []);
 
-  // Always release the body scroll lock if the component unmounts
+  // Lock page scroll via the existing `body.lightbox-open` CSS class
+  // (also hides the noise overlay, see index.css) while the modal is open
   useEffect(() => {
+    if (!selectedFolder) return;
+
+    document.body.classList.add('lightbox-open');
+    document.documentElement.classList.add('lightbox-open');
+
     return () => {
-      document.body.style.overflow = '';
+      document.body.classList.remove('lightbox-open');
+      document.documentElement.classList.remove('lightbox-open');
     };
-  }, []);
+  }, [selectedFolder]);
+
+  // Keep global touch/wheel listeners from hijacking scroll inside the modal
+  useEffect(() => {
+    const el = modalRef.current;
+    if (!el) return;
+
+    const stop = (e) => e.stopPropagation();
+
+    el.addEventListener('touchmove', stop, { passive: true });
+    el.addEventListener('wheel', stop, { passive: true });
+
+    return () => {
+      el.removeEventListener('touchmove', stop);
+      el.removeEventListener('wheel', stop);
+    };
+  }, [selectedFolder]);
 
   // Update active dot when slider scrolls
   useEffect(() => {
@@ -235,7 +259,6 @@ const MyWorks = ({ setLightboxVideo }) => {
   // Open folder
   const handleFolderClick = async (folder) => {
     setSelectedFolder(folder);
-    document.body.style.overflow = 'hidden';
 
     await fetchVideos(folder.id);
   };
@@ -244,7 +267,6 @@ const MyWorks = ({ setLightboxVideo }) => {
   const handleCloseModal = () => {
     setSelectedFolder(null);
     setVideos([]);
-    document.body.style.overflow = '';
   };
 
   // Handle video URLs
@@ -400,16 +422,10 @@ const MyWorks = ({ setLightboxVideo }) => {
       {selectedFolder &&
         createPortal(
           <div
-            className="fixed inset-0 z-[9999] bg-black/95"
+            ref={modalRef}
+            data-lenis-prevent
+            className="lightbox-portal bg-black/95"
             onClick={handleCloseModal}
-            style={{
-              height: '100dvh',
-              overflowY: 'auto',
-              overflowX: 'hidden',
-              WebkitOverflowScrolling: 'touch',
-              overscrollBehavior: 'contain',
-              touchAction: 'pan-y',
-            }}
           >
             <div className="min-h-full w-full flex items-start sm:items-center justify-center p-4 sm:p-6 md:p-8">
               <Motion.div

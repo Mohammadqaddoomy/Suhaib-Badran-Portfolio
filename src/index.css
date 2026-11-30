@@ -455,3 +455,7 @@ body {
 .lightbox-portal * {
   touch-action: auto;
 }
+
+body.lightbox-open .noise-overlay {
+  display: none !important;
+}

@@ -188,11 +188,12 @@ const MyWorks = ({ setLightboxVideo }) => {
               <div className="sm:hidden relative">
                 <div 
                   ref={scrollRef}
-                  className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide gap-4 pb-8 px-4"
+                  className="flex flex-nowrap overflow-x-scroll overflow-y-hidden snap-x snap-proximity touch-pan-x scrollbar-hide gap-4 pb-8 px-4"
                   style={{ 
                     scrollbarWidth: 'none',
                     msOverflowStyle: 'none',
-                    WebkitOverflowScrolling: 'touch'
+                    WebkitOverflowScrolling: 'touch',
+                     touchAction: 'pan-x',
                   }}
                 >
                   {folders.map((folder) => (

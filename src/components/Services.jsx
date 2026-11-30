@@ -18,14 +18,15 @@ const Services = () => {
   <div className="relative overflow-hidden shadow-xl">
 
     {/* Four Words */}
-   <div className="absolute inset-0 z-10 flex items-center tracking-[10px] justify-center gap-4 md:gap-12 text-white">
-  {['Director','|', 'Creative Cinematography', '|', 'Editor'].map((word) => (
-    <span
-      key={word}
-      className="font-alta text-xs md:text-xl tracking-[2px] md:tracking-[3px]"
-    >
-      {word}
-    </span>
+   <div className="absolute inset-0 z-10 flex items-center justify-center gap-2 sm:gap-4 md:gap-12 text-white whitespace-nowrap">
+  {['Director','|', 'Creative Cinematography', '|', 'Editor'].map((word,index) => (
+   <span
+  key={index}
+  style={{ animationDelay: `${index * 0.7}s` }}
+  className="font-alta whitespace-nowrap text-[9px] sm:text-xs md:text-xl tracking-[1px] md:tracking-[3px] text-flicker"
+>
+  {word}
+</span>
   ))}
 </div>
 

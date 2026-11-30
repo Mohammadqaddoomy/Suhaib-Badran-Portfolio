@@ -18,7 +18,7 @@ const Services = () => {
   <div className="relative overflow-hidden shadow-xl">
 
     {/* Four Words */}
-   <div className="absolute inset-0 z-10 flex items-center justify-center gap-2 sm:gap-4 md:gap-12 text-white whitespace-nowrap">
+   <div  dir="ltr" className="absolute inset-0 z-10 flex items-center justify-center gap-2 sm:gap-4 md:gap-12 text-white whitespace-nowrap">
   {['Director','|', 'Creative Cinematography', '|', 'Editor'].map((word,index) => (
    <span
   key={index}

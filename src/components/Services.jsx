@@ -16,18 +16,16 @@ const Services = () => {
 <div className="w-full max-w-6xl mx-auto">
   <div
     className="overflow-hidden shadow-xl"
-    style={{
-      borderRadius: '50% / 8%',
-    }}
+ 
   >
     <video
       src="/videos/wepsitee.mp4"
-      autoPlay
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      className="block w-full h-auto"
+  autoPlay
+  muted
+  loop
+  playsInline
+  preload="auto"
+  className="block w-full h-auto"
     />
   </div>
 </div>

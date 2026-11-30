@@ -123,33 +123,35 @@ const MyWorks = ({ setLightboxVideo }) => {
       };
     };
 
-    const handleTouchMove = (e) => {
-      if (e.touches.length !== 1) return;
+   
+const handleTouchMove = (e) => {
+  if (e.touches.length !== 1) return;
 
-      const touch = e.touches[0];
+  const touch = e.touches[0];
 
-      const deltaX = touch.clientX - touchStartRef.current.x;
-      const deltaY = touch.clientY - touchStartRef.current.y;
+  const deltaX = touch.clientX - touchStartRef.current.x;
+  const deltaY = touch.clientY - touchStartRef.current.y;
 
-      // Start dragging only when the gesture is horizontal
-      if (
-        !touchStartRef.current.dragging &&
-        Math.abs(deltaX) > Math.abs(deltaY) &&
-        Math.abs(deltaX) > 6
-      ) {
-        touchStartRef.current.dragging = true;
-        suppressClickRef.current = true;
-      }
+  // Start horizontal dragging with a very small movement
+  if (
+    !touchStartRef.current.dragging &&
+    Math.abs(deltaX) > Math.abs(deltaY) &&
+    Math.abs(deltaX) > 2
+  ) {
+    touchStartRef.current.dragging = true;
+    suppressClickRef.current = true;
+  }
 
-      if (touchStartRef.current.dragging) {
-        if (e.cancelable) {
-          e.preventDefault();
-        }
+  if (touchStartRef.current.dragging) {
+    if (e.cancelable) {
+      e.preventDefault();
+    }
 
-        container.scrollLeft =
-          touchStartRef.current.scrollLeft - deltaX;
-      }
-    };
+    container.scrollLeft =
+      touchStartRef.current.scrollLeft - deltaX;
+  }
+};
+
 
     const handleTouchEnd = () => {
       const wasDragging = touchStartRef.current.dragging;

@@ -13,6 +13,7 @@ import Dashboard from './admin/pages/Dashboard';
 import Folders from './admin/pages/Folders';
 import Videos from './admin/pages/Videos';
 import ProtectedRoute from './admin/components/ProtectedRoute';
+import NoiseOverlay from './components/NoiseOverlay';
 
 // Portfolio Page Component
 function PortfolioPage({ setLightboxVideo }) {
@@ -23,7 +24,9 @@ function PortfolioPage({ setLightboxVideo }) {
       <Services />
       <MyWorks setLightboxVideo={setLightboxVideo} />
       <Contact />
+      
     </div>
+    
   );
 }
 
@@ -64,6 +67,10 @@ function App() {
           videoSrc={lightboxVideo} 
           onClose={() => setLightboxVideo(null)} 
         />
+
+         {/* Global Noise Effect */}
+        <NoiseOverlay />
+        
       </Router>
     </AuthProvider>
   );

@@ -9,36 +9,34 @@ const Services = () => {
       <div className="max-w-6xl mx-auto">
 
         {/* Title */}
-        <h2 className="text-center text-4xl md:text-6xl  text-white mb-12">
+        <h2 className="text-center text-2xl md:text-4xl font-light text-white mb-12 tracking-[6px] md:tracking-[15px]">
           Behind the vision
         </h2>
 
-        {/* Four Words Above Video */}
-<div className="flex justify-center items-center gap-6 md:gap-12 mb-8 text-white">
-  {['Dicector', 'Creative', 'Cinematography', 'Editor'].map((word) => (
+{/* Video with Four Words Overlay */}
+<div className="w-full max-w-6xl mx-auto">
+  <div className="relative overflow-hidden shadow-xl">
+
+    {/* Four Words */}
+   <div className="absolute inset-0 z-10 flex items-center tracking-[10px] justify-center gap-4 md:gap-12 text-white">
+  {['Director','|', 'Creative Cinematography', '|', 'Editor'].map((word) => (
     <span
       key={word}
-      className="font-alta text-sm md:text-l tracking-[3px]"
+      className="font-alta text-xs md:text-xl tracking-[2px] md:tracking-[3px]"
     >
       {word}
     </span>
   ))}
 </div>
 
-    {/* Soft Oval Video */}
-<div className="w-full max-w-6xl mx-auto">
-  <div
-    className="overflow-hidden shadow-xl"
- 
-  >
     <video
       src="/videos/wep.mp4"
-  autoPlay
-  muted
-  loop
-  playsInline
-  preload="auto"
-  className="block w-full h-auto"
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="auto"
+      className="block w-full h-auto"
     />
   </div>
 </div>

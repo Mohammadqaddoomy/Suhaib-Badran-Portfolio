@@ -40,11 +40,11 @@ const Hero = () => {
                 
                 
               </h1>
-              <h2 className=" text-4xl sm:text-2xl md:text-3xl lg:text-4xl  leading-[0.9] tracking-tight mb-4 md:mb-6 text-white">Director/Filmmaker</h2>
+              <h2 className=" text-3xl sm:text-xl md:text-2xl lg:text-3xl  leading-[0.9] tracking-[14px] mb-4 md:mb-6 text-white font-light">Director|Filmmaker</h2>
             </div>
             
             <p
-              className="text-lg md:text-xl lg:text-2xl leading-relaxed max-w-xl font-light mx-auto lg:mx-0 text-white"
+              className="text-lg md:text-lg lg:text-xl leading-relaxed max-w-xl tracking-[10px] font-light mx-auto lg:mx-0 text-white mb-40"
             >
               Every Frame, A Story.<br></br>
             </p>
@@ -67,7 +67,7 @@ const Hero = () => {
                 </div>
                 <button
                   onClick={scrollToWork}
-                  className=" relative px-6 sm:px-8 py-3 sm:py-4 border-2  text-base sm:text-lg rounded-full transition-all duration-300 text-white hover:brightness-90"
+                  className=" relative font-light px-7 sm:px-8 py-3 sm:py-4 border-2  text-base sm:text-lg rounded-full transition-all duration-300 text-white hover:brightness-90"
                   
                 >
 The Frames                </button>

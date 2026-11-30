@@ -35,7 +35,7 @@ const Contact = () => {
             
           </Motion.div>
           
-          <h2 className="text-5xl md:text-7xl font-black mb-6 tracking-tight text-white">
+          <h2 className="text-5xl md:text-7xl mb-6 tracking-tight text-white">
             <span className="text-white">Beyond The Frame.</span>
           </h2>
           

@@ -170,7 +170,7 @@ const MyWorks = ({ setLightboxVideo }) => {
         >
          
           
-          <h2 className=" text-4xl md:text-6xl font-black mb-6 text-white">
+          <h2 className=" text-4xl md:text-6xl  mb-6 text-white">
             The Frames
           </h2>
         

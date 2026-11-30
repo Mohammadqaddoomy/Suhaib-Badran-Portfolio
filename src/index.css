@@ -362,33 +362,16 @@ body {
 
 /* Mobile specific optimizations */
 @media (max-width: 768px) {
-  /* Reduce animation durations for faster rendering */
-  * {
-    animation-duration: 0.3s !important;
-  }
-  
-  /* Optimize transitions */
-  *:not(button):not(a) {
-    transition-duration: 0.2s !important;
-  }
-  
-  /* Further reduce blur on mobile */
-  .blur-3xl, .blur-2xl {
+  .blur-3xl,
+  .blur-2xl {
     filter: blur(20px) !important;
   }
-  
+
   .backdrop-blur-sm {
     backdrop-filter: blur(4px) !important;
     -webkit-backdrop-filter: blur(4px) !important;
   }
-  
-  /* Optimize images */
-  img {
-    image-rendering: -webkit-optimize-contrast;
-    content-visibility: auto;
-  }
 }
-
 /* Hardware acceleration only when needed */
 .glass-effect {
   /* will-change removed - only add when animating */

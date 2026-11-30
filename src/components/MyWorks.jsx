@@ -1,5 +1,5 @@
 
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { motion as Motion, AnimatePresence } from 'framer-motion';
 import { X, Play } from 'lucide-react';
@@ -23,13 +23,23 @@ const MyWorks = ({ setLightboxVideo }) => {
     dragging: false,
   });
 
+  const suppressClickRef = useRef(false);
+  const clickTimeoutRef = useRef(null);
+
   useEffect(() => {
     fetchFolders();
+
+    return () => {
+      if (clickTimeoutRef.current) {
+        clearTimeout(clickTimeoutRef.current);
+      }
+    };
   }, []);
 
-  // Update current slide based on scroll position
+  // Update active dot when slider scrolls
   useEffect(() => {
     const container = scrollRef.current;
+
     if (!container || folders.length === 0) return;
 
     const handleScroll = () => {
@@ -54,7 +64,7 @@ const MyWorks = ({ setLightboxVideo }) => {
       });
 
       setCurrentSlide((previous) =>
-        previous !== closestIndex ? closestIndex : previous
+        previous === closestIndex ? previous : closestIndex
       );
     };
 
@@ -69,13 +79,41 @@ const MyWorks = ({ setLightboxVideo }) => {
     };
   }, [folders]);
 
-  // Manual mobile touch scrolling
+  // Navigate to a folder using the dots
+  const scrollToSlide = useCallback((index) => {
+    const container = scrollRef.current;
+
+    if (!container) return;
+
+    const cards = container.querySelectorAll('.folder-card');
+    const card = cards[index];
+
+    if (!card) return;
+
+    const target =
+      card.offsetLeft -
+      (container.offsetWidth - card.offsetWidth) / 2;
+
+    container.scrollTo({
+      left: target,
+      behavior: 'smooth',
+    });
+  }, []);
+
+  // Manual horizontal touch scrolling
   useEffect(() => {
     const container = scrollRef.current;
-    if (!container) return;
+
+    if (!container || folders.length === 0) return;
 
     const handleTouchStart = (e) => {
       if (e.touches.length !== 1) return;
+
+      if (clickTimeoutRef.current) {
+        clearTimeout(clickTimeoutRef.current);
+      }
+
+      suppressClickRef.current = false;
 
       touchStartRef.current = {
         x: e.touches[0].clientX,
@@ -90,22 +128,23 @@ const MyWorks = ({ setLightboxVideo }) => {
 
       const touch = e.touches[0];
 
-      const deltaX =
-        touch.clientX - touchStartRef.current.x;
+      const deltaX = touch.clientX - touchStartRef.current.x;
+      const deltaY = touch.clientY - touchStartRef.current.y;
 
-      const deltaY =
-        touch.clientY - touchStartRef.current.y;
-
+      // Start dragging only when the gesture is horizontal
       if (
         !touchStartRef.current.dragging &&
         Math.abs(deltaX) > Math.abs(deltaY) &&
         Math.abs(deltaX) > 6
       ) {
         touchStartRef.current.dragging = true;
+        suppressClickRef.current = true;
       }
 
       if (touchStartRef.current.dragging) {
-        e.preventDefault();
+        if (e.cancelable) {
+          e.preventDefault();
+        }
 
         container.scrollLeft =
           touchStartRef.current.scrollLeft - deltaX;
@@ -113,7 +152,16 @@ const MyWorks = ({ setLightboxVideo }) => {
     };
 
     const handleTouchEnd = () => {
+      const wasDragging = touchStartRef.current.dragging;
+
       touchStartRef.current.dragging = false;
+
+      if (wasDragging) {
+        // Prevent the card click that can follow a swipe
+        clickTimeoutRef.current = setTimeout(() => {
+          suppressClickRef.current = false;
+        }, 300);
+      }
     };
 
     container.addEventListener('touchstart', handleTouchStart, {
@@ -136,27 +184,13 @@ const MyWorks = ({ setLightboxVideo }) => {
     };
   }, [folders]);
 
-  const scrollToSlide = (index) => {
-    if (!scrollRef.current) return;
+  const handleFolderCardClick = (folder) => {
+    if (suppressClickRef.current) return;
 
-    const cards =
-      scrollRef.current.querySelectorAll('.folder-card');
-
-    if (cards[index]) {
-      const container = scrollRef.current;
-      const card = cards[index];
-
-      const target =
-        card.offsetLeft -
-        (container.offsetWidth - card.offsetWidth) / 2;
-
-      container.scrollTo({
-        left: target,
-        behavior: 'smooth',
-      });
-    }
+    handleFolderClick(folder);
   };
 
+  // Fetch folders
   const fetchFolders = async () => {
     try {
       const { data, error } = await supabase
@@ -174,6 +208,7 @@ const MyWorks = ({ setLightboxVideo }) => {
     }
   };
 
+  // Fetch videos
   const fetchVideos = async (folderId) => {
     setLoadingVideos(true);
 
@@ -194,6 +229,7 @@ const MyWorks = ({ setLightboxVideo }) => {
     }
   };
 
+  // Open folder
   const handleFolderClick = async (folder) => {
     setSelectedFolder(folder);
     document.body.style.overflow = 'hidden';
@@ -201,12 +237,14 @@ const MyWorks = ({ setLightboxVideo }) => {
     await fetchVideos(folder.id);
   };
 
+  // Close folder modal
   const handleCloseModal = () => {
     setSelectedFolder(null);
     setVideos([]);
     document.body.style.overflow = 'unset';
   };
 
+  // Handle video URLs
   const handleVideoClick = (videoUrl) => {
     let embedUrl = videoUrl;
 
@@ -325,7 +363,7 @@ const MyWorks = ({ setLightboxVideo }) => {
                       <FileCard
                         title={folder.name}
                         logoUrl={folder.logo_url}
-                        onClick={() => handleFolderClick(folder)}
+                        onClick={() => handleFolderCardClick(folder)}
                       />
                     </div>
                   ))}

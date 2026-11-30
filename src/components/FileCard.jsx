@@ -33,6 +33,7 @@ const FileCard = ({ title, onClick, logoUrl }) => {
   onMouseEnter={() => setIsHovered(true)}
   onMouseLeave={handleMouseLeave}
   className="group flex flex-col items-center justify-center"
+  style={{ touchAction: 'auto' }}
  
     >
       <Motion.div

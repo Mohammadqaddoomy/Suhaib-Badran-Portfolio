@@ -42,12 +42,7 @@
   }
   
   /* Disable framer-motion initial animations on iOS */
-  [style*="opacity: 0"],
-  [style*="transform"] {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
+ 
   
   /* Disable blur effects completely on iOS */
   .blur-2xl,

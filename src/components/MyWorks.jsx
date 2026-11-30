@@ -419,7 +419,8 @@ const handleTouchMove = (e) => {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
                 onClick={handleCloseModal}
-className="fixed inset-0 bg-black/95 overflow-y-auto overscroll-y-contain"                style={{
+className="relative min-h-full bg-black/95"   
+            style={{
                   top: 0,
                   left: 0,
                   right: 0,
@@ -427,7 +428,7 @@ className="fixed inset-0 bg-black/95 overflow-y-auto overscroll-y-contain"      
                   WebkitOverflowScrolling: 'touch',
                 }}
               >
-                <div className="min-h-full flex items-center justify-center p-4 sm:p-6 md:p-8">
+                <div className="relative bg-zinc-900 border-2 border-white/10 rounded-2xl md:rounded-3xl p-5 sm:p-8 md:p-10 max-w-6xl w-full my-4 md:my-8 shadow-2xl">
 
                   <Motion.div
                     initial={{ opacity: 0, y: 20 }}

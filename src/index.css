@@ -55,8 +55,22 @@
   
   /* Prevent iOS rubber-band scrolling issues in modals */
   .lightbox-portal {
-    -webkit-overflow-scrolling: auto;
-  }
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  z-index: 99999;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior-y: contain;
+  transform: none !important;
+  -webkit-transform: none !important;
+  margin: 0;
+  padding: 0;
+  isolation: isolate;  }
   
   /* Fix iOS viewport height issues */
   .min-h-screen {

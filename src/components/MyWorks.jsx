@@ -193,7 +193,7 @@ const MyWorks = ({ setLightboxVideo }) => {
                     scrollbarWidth: 'none',
                     msOverflowStyle: 'none',
                     WebkitOverflowScrolling: 'touch',
-                     touchAction: 'pan-x',
+                     touchAction: 'pan-y',
                   }}
                 >
                   {folders.map((folder) => (

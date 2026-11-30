@@ -40,11 +40,11 @@ const Hero = () => {
                 
                 
               </h1>
-              <h2 className=" text-3xl text-sm md:text-2xl lg:text-3xl  leading-[0.9] tracking-[14px] mb-4 md:mb-6 text-white font-light">Director|Filmmaker</h2>
+              <h2 className=" text-3xl text-xs md:text-2xl lg:text-3xl  leading-[0.9] tracking-[10px] mb-4 md:mb-6 text-white font-light">Director|Filmmaker</h2>
             </div>
             
             <p
-              className="text-lg text-sm md:text-lg lg:text-xl leading-relaxed max-w-xl tracking-[10px] font-light mx-auto lg:mx-0 text-white mb-40"
+              className="text-lg text-xs md:text-lg lg:text-xl leading-relaxed max-w-xl tracking-[5px] font-light mx-auto lg:mx-0 text-white mb-40"
             >
               Every Frame, A Story.<br></br>
             </p>

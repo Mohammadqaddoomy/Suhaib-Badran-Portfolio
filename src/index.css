@@ -428,3 +428,11 @@ body {
   }
 }
 
+#services video {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-width: 1152px !important;
+  object-fit: contain !important;
+  aspect-ratio: auto !important;
+}

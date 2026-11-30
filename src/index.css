@@ -64,7 +64,6 @@
   overflow-x: hidden;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  touch-action: pan-y;
   overscroll-behavior-y: contain;
   transform: none !important;
   -webkit-transform: none !important;
@@ -451,4 +450,15 @@ body {
 
 .text-flicker {
   animation: textFlicker 4s infinite;
+}
+
+.lightbox-portal {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  touch-action: auto !important;
+}
+
+.lightbox-portal * {
+  touch-action: auto;
 }

@@ -37,26 +37,27 @@ const Services = () => {
         </Motion.div>
 
         {/* Single Oval Video */}
-        <Motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="relative w-full h-[350px] md:h-[500px] rounded-[20%] overflow-hidden border border-white/10 shadow-2xl group"
-        >
-          <video
-            src="/videos/wepsitee.mp4"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-          />
-
-          {/* Video Overlay */}
-          <div className="absolute inset-0 bg-black/10 pointer-events-none" />
-        </Motion.div>
+       {/* Single Oval Video */}
+<Motion.div
+  initial={{ opacity: 0, y: 20 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true }}
+  transition={{ duration: 0.6 }}
+  className="relative w-full h-[350px] md:h-[500px] overflow-hidden rounded-[20%] border border-white/10 shadow-2xl group"
+  style={{
+    clipPath: 'ellipse(50% 50% at 50% 50%)',
+  }}
+>
+  <video
+    src="/videos/my-video.mp4"
+    autoPlay
+    muted
+    loop
+    playsInline
+    preload="metadata"
+    className="absolute inset-0 w-full h-full object-cover"
+  />
+</Motion.div>
 
         {/* Call to Action */}
         <Motion.div

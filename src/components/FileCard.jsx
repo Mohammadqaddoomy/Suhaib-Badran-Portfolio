@@ -25,28 +25,30 @@ const FileCard = ({ title, onClick, logoUrl }) => {
 
   return (
     <Motion.div
-      ref={cardRef}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={handleMouseLeave}
-      className="group flex flex-col items-center justify-center"
+       ref={cardRef}
+  initial={{ opacity: 0, y: 20 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true, margin: "-50px" }}
+  onMouseMove={handleMouseMove}
+  onMouseEnter={() => setIsHovered(true)}
+  onMouseLeave={handleMouseLeave}
+  className="group flex flex-col items-center justify-center"
+  style={{ touchAction: 'pan-x' }}
     >
       <Motion.div
-        onClick={onClick}
-        animate={{
-          x: mousePosition.x,
-          y: mousePosition.y,
-          scale: isHovered ? 1.08 : 1,
-        }}
-        transition={{
-          type: "spring",
-          stiffness: 200,
-          damping: 20,
-        }}
-        className="relative cursor-pointer"
+         onClick={onClick}
+  animate={{
+    x: mousePosition.x,
+    y: mousePosition.y,
+    scale: isHovered ? 1.08 : 1,
+  }}
+  transition={{
+    type: "spring",
+    stiffness: 200,
+    damping: 20,
+  }}
+  className="relative cursor-pointer"
+  style={{ touchAction: 'pan-x' }}
       >
         {/* Glow Effect */}
         <div

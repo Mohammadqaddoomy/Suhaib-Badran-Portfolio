@@ -35,20 +35,10 @@ const FileCard = ({ title, onClick, logoUrl }) => {
       className="relative group flex flex-col items-center justify-center"
     >
       <div className="relative z-10">
-        <Motion.div
-          onClick={onClick}
-          animate={{
-            x: mousePosition.x,
-            y: mousePosition.y,
-            scale: isHovered ? 1.08 : 1,
-          }}
-          transition={{
-            type: "spring",
-            stiffness: 200,
-            damping: 20,
-          }}
-          className="relative cursor-pointer"
-        >
+       <div
+  onClick={onClick}
+  className="relative cursor-pointer"
+>
           {/* Glow Effect */}
           <div
             className={`absolute -inset-3 rounded-full bg-white/20 blur-xl transition-opacity duration-300 ${
@@ -82,7 +72,7 @@ const FileCard = ({ title, onClick, logoUrl }) => {
             {/* Glass Reflection */}
             <div className="absolute inset-0 bg-gradient-to-br from-white/15 via-transparent to-transparent pointer-events-none" />
           </div>
-        </Motion.div>
+        </div>
       </div>
 
       {/* Title */}

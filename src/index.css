@@ -80,27 +80,20 @@
 /* Lightbox Portal - Must render above everything */
 .lightbox-portal {
   position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
-  width: 100vw !important;
+  inset: 0 !important;
+  width: 100% !important;
   height: 100vh !important;
-  height: 100dvh !important; /* Use dynamic viewport height for mobile */
+  height: 100dvh !important;
   z-index: 99999;
-  /* Reset any inherited transforms that break fixed positioning */
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
   transform: none !important;
   -webkit-transform: none !important;
-  /* Ensure it starts from viewport top on mobile */
   margin: 0;
   padding: 0;
-  /* Force GPU layer */
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  /* Prevent scroll chaining to parent */
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  /* Isolate from page scroll */
   isolation: isolate;
 }
 

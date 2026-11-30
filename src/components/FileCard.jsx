@@ -32,53 +32,49 @@ const FileCard = ({ title, onClick, logoUrl }) => {
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={handleMouseLeave}
-      className="relative group flex flex-col items-center justify-center"
+      onClick={onClick}
+      className="relative group flex flex-col items-center justify-center cursor-pointer"
+      style={{ touchAction: 'pan-y' }}
     >
-      <div className="relative z-10">
-       <div
-  onClick={onClick}
-  className="relative cursor-pointer"
->
-          {/* Glow Effect */}
-          <div
-            className={`absolute -inset-3 rounded-full bg-white/20 blur-xl transition-opacity duration-300 ${
-              isHovered ? 'opacity-100' : 'opacity-0'
-            }`}
-          />
+      <div className="relative z-10 flex flex-col items-center">
+        {/* Glow Effect */}
+        <div
+          className={`absolute -inset-3 rounded-full bg-white/20 blur-xl transition-opacity duration-300 pointer-events-none ${
+            isHovered ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
 
-          {/* Logo Circle */}
-          <div
-            className={`relative w-28 h-28 rounded-full overflow-hidden
-            bg-black border-[4px] transition-all duration-300
-            shadow-xl ${
-              isHovered
-                ? 'border-white shadow-white/20'
-                : 'border-white/50'
-            }`}
-          >
-            {logoUrl && (
-              <img
-                src={logoUrl}
-                alt={title}
-                loading="lazy"
-                draggable="false"
-                className="w-full h-full object-cover"
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none';
-                }}
-              />
-            )}
+        {/* Logo Circle */}
+        <div
+          className={`relative w-28 h-28 rounded-full overflow-hidden
+          bg-black border-[4px] transition-all duration-300
+          shadow-xl ${
+            isHovered
+              ? 'border-white shadow-white/20'
+              : 'border-white/50'
+          }`}
+        >
+          {logoUrl && (
+            <img
+              src={logoUrl}
+              alt={title}
+              loading="lazy"
+              draggable="false"
+              className="w-full h-full object-cover pointer-events-none"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+              }}
+            />
+          )}
 
-            {/* Glass Reflection */}
-            <div className="absolute inset-0 bg-gradient-to-br from-white/15 via-transparent to-transparent pointer-events-none" />
-          </div>
+          <div className="absolute inset-0 bg-gradient-to-br from-white/15 via-transparent to-transparent pointer-events-none" />
         </div>
-      </div>
 
-      {/* Title */}
-      <p className="text-base sm:text-lg pt-5 font-semibold text-white text-center px-2">
-        {title}
-      </p>
+        {/* Title */}
+        <p className="text-base sm:text-lg pt-5 font-semibold text-white text-center px-2 pointer-events-none">
+          {title}
+        </p>
+      </div>
     </Motion.div>
   );
 };

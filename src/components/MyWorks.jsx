@@ -1,7 +1,6 @@
-
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
-import { motion as Motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { X, Play } from 'lucide-react';
 import { supabase } from '../config/firebase';
 import FileCard from './FileCard';
@@ -36,6 +35,13 @@ const MyWorks = ({ setLightboxVideo }) => {
     };
   }, []);
 
+  // Always release the body scroll lock if the component unmounts
+  useEffect(() => {
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, []);
+
   // Update active dot when slider scrolls
   useEffect(() => {
     const container = scrollRef.current;
@@ -49,8 +55,7 @@ const MyWorks = ({ setLightboxVideo }) => {
       let minDistance = Infinity;
 
       cards.forEach((card, index) => {
-        const cardCenter =
-          card.offsetLeft + card.offsetWidth / 2;
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
 
         const containerCenter =
           container.scrollLeft + container.offsetWidth / 2;
@@ -91,8 +96,7 @@ const MyWorks = ({ setLightboxVideo }) => {
     if (!card) return;
 
     const target =
-      card.offsetLeft -
-      (container.offsetWidth - card.offsetWidth) / 2;
+      card.offsetLeft - (container.offsetWidth - card.offsetWidth) / 2;
 
     container.scrollTo({
       left: target,
@@ -123,35 +127,32 @@ const MyWorks = ({ setLightboxVideo }) => {
       };
     };
 
-   
-const handleTouchMove = (e) => {
-  if (e.touches.length !== 1) return;
+    const handleTouchMove = (e) => {
+      if (e.touches.length !== 1) return;
 
-  const touch = e.touches[0];
+      const touch = e.touches[0];
 
-  const deltaX = touch.clientX - touchStartRef.current.x;
-  const deltaY = touch.clientY - touchStartRef.current.y;
+      const deltaX = touch.clientX - touchStartRef.current.x;
+      const deltaY = touch.clientY - touchStartRef.current.y;
 
-  // Start horizontal dragging with a very small movement
-  if (
-    !touchStartRef.current.dragging &&
-    Math.abs(deltaX) > Math.abs(deltaY) &&
-    Math.abs(deltaX) > 2
-  ) {
-    touchStartRef.current.dragging = true;
-    suppressClickRef.current = true;
-  }
+      // Start horizontal dragging with a very small movement
+      if (
+        !touchStartRef.current.dragging &&
+        Math.abs(deltaX) > Math.abs(deltaY) &&
+        Math.abs(deltaX) > 2
+      ) {
+        touchStartRef.current.dragging = true;
+        suppressClickRef.current = true;
+      }
 
-  if (touchStartRef.current.dragging) {
-    if (e.cancelable) {
-      e.preventDefault();
-    }
+      if (touchStartRef.current.dragging) {
+        if (e.cancelable) {
+          e.preventDefault();
+        }
 
-    container.scrollLeft =
-      touchStartRef.current.scrollLeft - deltaX;
-  }
-};
-
+        container.scrollLeft = touchStartRef.current.scrollLeft - deltaX;
+      }
+    };
 
     const handleTouchEnd = () => {
       const wasDragging = touchStartRef.current.dragging;
@@ -243,7 +244,7 @@ const handleTouchMove = (e) => {
   const handleCloseModal = () => {
     setSelectedFolder(null);
     setVideos([]);
-document.body.style.overflow = '';
+    document.body.style.overflow = '';
   };
 
   // Handle video URLs
@@ -255,8 +256,7 @@ document.body.style.overflow = '';
       const videoId = videoUrl.match(/shorts\/([^?]+)/)?.[1];
 
       if (videoId) {
-        embedUrl =
-          `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1&modestbranding=1`;
+        embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1&modestbranding=1`;
       }
     }
 
@@ -265,8 +265,7 @@ document.body.style.overflow = '';
       const videoId = videoUrl.match(/[?&]v=([^&]+)/)?.[1];
 
       if (videoId) {
-        embedUrl =
-          `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1&modestbranding=1`;
+        embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1&modestbranding=1`;
       }
     }
 
@@ -275,8 +274,7 @@ document.body.style.overflow = '';
       const videoId = videoUrl.match(/youtu\.be\/([^?]+)/)?.[1];
 
       if (videoId) {
-        embedUrl =
-          `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1&modestbranding=1`;
+        embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1&modestbranding=1`;
       }
     }
 
@@ -295,8 +293,7 @@ document.body.style.overflow = '';
       const fileId = videoUrl.match(/\/d\/([^/]+)/)?.[1];
 
       if (fileId) {
-        embedUrl =
-          `https://drive.google.com/file/d/${fileId}/preview`;
+        embedUrl = `https://drive.google.com/file/d/${fileId}/preview`;
       }
     }
 
@@ -313,7 +310,6 @@ document.body.style.overflow = '';
       <div className="absolute inset-0 bg-black" />
 
       <div className="max-w-7xl mx-auto relative z-10">
-
         {/* Header */}
         <Motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -328,20 +324,14 @@ document.body.style.overflow = '';
 
         {/* Folders */}
         <div className="max-w-[1800px] mx-auto">
-
           {loading ? (
-            <p className="text-center text-gray-400 py-20">
-              Loading...
-            </p>
+            <p className="text-center text-gray-400 py-20">Loading...</p>
           ) : folders.length === 0 ? (
-            <p className="text-center text-gray-400 py-20">
-              No projects yet
-            </p>
+            <p className="text-center text-gray-400 py-20">No projects yet</p>
           ) : (
             <>
               {/* Mobile Slider */}
               <div className="sm:hidden relative w-full">
-
                 <div
                   ref={scrollRef}
                   className="flex flex-nowrap overflow-x-auto overflow-y-hidden snap-x snap-mandatory scrollbar-hide gap-4 pb-8 px-4"
@@ -388,7 +378,6 @@ document.body.style.overflow = '';
                     ))}
                   </div>
                 )}
-
               </div>
 
               {/* Desktop Grid */}
@@ -404,123 +393,107 @@ document.body.style.overflow = '';
               </div>
             </>
           )}
-
         </div>
       </div>
 
       {/* Videos Modal */}
-      
-{/* Videos Modal */}
-{selectedFolder &&
-  createPortal(
-    <AnimatePresence>
-      <div className="lightbox-portal">
-        <Motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-          onClick={handleCloseModal}
-          className="relative min-h-full w-full bg-black/95"
-        >
-          <div className="min-h-full w-full flex items-start sm:items-center justify-center p-4 sm:p-6 md:p-8">
-
-            <Motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 20 }}
-              transition={{ duration: 0.2 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative bg-zinc-900 border-2 border-white/10 rounded-2xl md:rounded-3xl p-5 sm:p-8 md:p-10 max-w-6xl w-full my-4 md:my-8 shadow-2xl"
-            >
-              {/* Close */}
-              <button
-                onClick={handleCloseModal}
-                className="sticky top-0 md:absolute md:top-6 md:right-6 ml-auto mb-4 md:mb-0 w-10 h-10 md:w-11 md:h-11 rounded-full bg-white/10 hover:bg-white/20 active:bg-white/30 text-white flex items-center justify-center z-20 transition-colors duration-200 border border-white/10"
+      {selectedFolder &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[9999] bg-black/95"
+            onClick={handleCloseModal}
+            style={{
+              height: '100dvh',
+              overflowY: 'auto',
+              overflowX: 'hidden',
+              WebkitOverflowScrolling: 'touch',
+              overscrollBehavior: 'contain',
+              touchAction: 'pan-y',
+            }}
+          >
+            <div className="min-h-full w-full flex items-start sm:items-center justify-center p-4 sm:p-6 md:p-8">
+              <Motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2 }}
+                onClick={(e) => e.stopPropagation()}
+                className="relative bg-zinc-900 border-2 border-white/10 rounded-2xl md:rounded-3xl p-5 sm:p-8 md:p-10 max-w-6xl w-full my-4 md:my-8 shadow-2xl"
               >
-                <X size={20} />
-              </button>
+                {/* Close */}
+                <button
+                  onClick={handleCloseModal}
+                  className="sticky top-0 md:absolute md:top-6 md:right-6 ml-auto mb-4 md:mb-0 w-10 h-10 md:w-11 md:h-11 rounded-full bg-white/10 hover:bg-white/20 active:bg-white/30 text-white flex items-center justify-center z-20 transition-colors duration-200 border border-white/10"
+                  aria-label="Close"
+                >
+                  <X size={20} />
+                </button>
 
-              {/* Title */}
-              <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2">
-                {selectedFolder.name}
-              </h2>
+                {/* Title */}
+                <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2">
+                  {selectedFolder.name}
+                </h2>
 
-              <p className="text-gray-400 mb-8">
-                {videos.length} videos
-              </p>
+                <p className="text-gray-400 mb-8">{videos.length} videos</p>
 
-              {/* Videos Grid */}
-              {loadingVideos ? (
-                <p className="text-center text-gray-400 py-12">
-                  Loading...
-                </p>
-              ) : videos.length === 0 ? (
-                <p className="text-center text-gray-400 py-12">
-                  No videos yet
-                </p>
-              ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-                  {videos.map((video, i) => (
-                    <Motion.div
-                      key={video.id}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{
-                        delay: i * 0.03,
-                        duration: 0.2,
-                      }}
-                      onClick={() => handleVideoClick(video.video_url)}
-                      className="group cursor-pointer bg-white/5 border-2 border-white/10 rounded-xl md:rounded-2xl overflow-hidden hover:border-white/30 hover:shadow-xl hover:shadow-white/5 transition-all duration-200"
-                    >
-                      {/* Thumbnail */}
-                      <div className="aspect-video bg-zinc-800 relative overflow-hidden">
-                        {video.thumbnail_url ? (
-                          <img
-                            src={video.thumbnail_url}
-                            alt={video.title}
-                            className="w-full h-full object-cover sm:group-hover:scale-105 transition-transform duration-300 ease-out"
-                          />
-                        ) : (
-                          <div className="w-full h-full flex items-center justify-center">
-                            <Play size={48} className="text-white/20" />
-                          </div>
-                        )}
-
-                        {/* Play Overlay */}
-                        <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                          <Motion.div
-                            initial={false}
-                            whileHover={{ scale: 1.15 }}
-                            className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center border-2 border-white/40 shadow-lg"
-                          >
-                            <Play
-                              size={28}
-                              className="text-white ml-1"
-                              fill="white"
+                {/* Videos Grid */}
+                {loadingVideos ? (
+                  <p className="text-center text-gray-400 py-12">Loading...</p>
+                ) : videos.length === 0 ? (
+                  <p className="text-center text-gray-400 py-12">
+                    No videos yet
+                  </p>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                    {videos.map((video, i) => (
+                      <Motion.div
+                        key={video.id}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: i * 0.03, duration: 0.2 }}
+                        onClick={() => handleVideoClick(video.video_url)}
+                        className="group cursor-pointer bg-white/5 border-2 border-white/10 rounded-xl md:rounded-2xl overflow-hidden hover:border-white/30 transition-all duration-200"
+                      >
+                        {/* Thumbnail */}
+                        <div className="aspect-video bg-zinc-800 relative overflow-hidden">
+                          {video.thumbnail_url ? (
+                            <img
+                              src={video.thumbnail_url}
+                              alt={video.title}
+                              className="w-full h-full object-cover"
                             />
-                          </Motion.div>
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center">
+                              <Play size={48} className="text-white/20" />
+                            </div>
+                          )}
+
+                          {/* Play Overlay */}
+                          <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center border-2 border-white/40 shadow-lg">
+                              <Play
+                                size={28}
+                                className="text-white ml-1"
+                                fill="white"
+                              />
+                            </div>
+                          </div>
                         </div>
-                      </div>
 
-                      {/* Title */}
-                      <div className="p-4">
-                        <h3 className="text-white font-semibold truncate">
-                          {video.title}
-                        </h3>
-                      </div>
-                    </Motion.div>
-                  ))}
-                </div>
-              )}
-            </Motion.div>
-          </div>
-        </Motion.div>
-      </div>
-    </AnimatePresence>,
-    document.body
-  )}
-
+                        {/* Title */}
+                        <div className="p-4">
+                          <h3 className="text-white font-semibold truncate">
+                            {video.title}
+                          </h3>
+                        </div>
+                      </Motion.div>
+                    ))}
+                  </div>
+                )}
+              </Motion.div>
+            </div>
+          </div>,
+          document.body
+        )}
 
       <style jsx>{`
         .scrollbar-hide::-webkit-scrollbar {
